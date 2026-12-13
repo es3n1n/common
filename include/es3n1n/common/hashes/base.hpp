@@ -1,15 +1,19 @@
 #pragma once
+#include <climits>
 #include <cstdint>
 #include <optional>
 #include <span>
 #include <string>
 #include <string_view>
 
+#include "es3n1n/common/numeric/fixed_int.hpp"
 #include "es3n1n/common/traits.hpp"
 
 namespace hashes {
     namespace detail {
-        template <typename Ty> concept HashSize = traits::is_any_of_v<Ty, std::size_t, std::uint32_t, std::uint64_t>;
+        template <typename Ty> concept HashSize = traits::is_any_of_v<Ty, std::size_t, std::uint32_t, std::uint64_t, numeric::Int128>;
+        /// \brief A hash size type whose width in bits is one of `Bits`
+        template <typename Ty, std::size_t... Bits> concept HashSizeOf = HashSize<Ty> && ((sizeof(Ty) * CHAR_BIT == Bits) || ...);
         template <typename Ty> concept Hashable = traits::is_any_of_v<std::remove_cv_t<Ty>, std::uint8_t, char, wchar_t>;
         using DefaultHashSize = std::uint32_t;
     } // namespace detail

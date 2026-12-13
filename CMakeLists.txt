@@ -109,6 +109,7 @@ target_compile_features(common-project INTERFACE
 if(MSVC) # msvc
 	target_compile_options(common-project INTERFACE
 		"/MP"
+		"/utf-8"
 	)
 endif()
 
@@ -129,7 +130,8 @@ if(COMMON_BUILD_TESTS) # common-build-tests
 		"tests/memory/address.cpp"
 		"tests/memory/range.cpp"
 		"tests/memory/reader.cpp"
-		"tests/numeric.cpp"
+		"tests/numeric/fixed_int.cpp"
+		"tests/numeric/float_range.cpp"
 		"tests/platform.cpp"
 		"tests/progress.cpp"
 		"tests/random.cpp"
@@ -165,6 +167,7 @@ endif()
 # Target: common-benchmarks
 if(COMMON_BUILD_BENCHMARKS) # common-build-benchmarks
 	set(common-benchmarks_SOURCES
+		"benchmark/benchmarks/fixed_int.cpp"
 		"benchmark/benchmarks/string_parser.cpp"
 		"benchmark/main.cpp"
 		cmake.toml

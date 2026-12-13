@@ -57,7 +57,7 @@ condition = "common-build-benchmarks"
 alias = "es3n1n::common::project"
 type = "interface"
 compile-features = ["cxx_std_23"]
-msvc.compile-options = ["/MP"]
+msvc.compile-options = ["/MP", "/utf-8"]
 
 [target.common-tests]
 type = "executable"

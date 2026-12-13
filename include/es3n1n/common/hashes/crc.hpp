@@ -7,8 +7,7 @@ namespace hashes {
     /// \brief Fowler–Noll–Vo-1 hash function
     /// \tparam Ty The size type for the hash
     /// \see https://web.mit.edu/freebsd/head/sys/libkern/crc32.c
-    template <detail::HashSize Ty>
-        requires(std::is_same_v<Ty, std::uint32_t>) // we might add more hash sizes in the future though
+    template <detail::HashSizeOf<32> Ty> // we might add more hash sizes in the future though
     class CrcB : public HashFunction<CrcB<Ty>, Ty> {
         static constexpr std::uint32_t kCrc32Polynomial = 0xEDB88320;
         static constexpr auto kCrc32Table = []() -> std::array<std::uint32_t, 0x100> {

@@ -7,7 +7,7 @@
 #include <span>
 #include <vector>
 
-#include "es3n1n/common/numeric.hpp"
+#include "es3n1n/common/numeric/endian.hpp"
 #include "es3n1n/common/options.hpp"
 #include "es3n1n/common/traits.hpp"
 #include "reader.hpp"

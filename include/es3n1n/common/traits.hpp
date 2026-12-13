@@ -1,5 +1,6 @@
 #pragma once
-#include "numeric.hpp"
+#include "numeric/float_range.hpp"
+#include <concepts>
 #include <type_traits>
 #include <variant>
 
