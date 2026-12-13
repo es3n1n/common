@@ -7,3 +7,7 @@
 #if __has_include(<imgui.h>)
     #define COMMON_HAS_IMGUI
 #endif
+
+#if defined(__SIZEOF_INT128__)
+    #define COMMON_HAS_NATIVE_INT128
+#endif
