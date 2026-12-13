@@ -1,3 +1,4 @@
+#include <climits>
 #include <es3n1n/common/platform.hpp>
 #include <gtest/gtest.h>
 
